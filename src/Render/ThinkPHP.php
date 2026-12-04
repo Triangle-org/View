@@ -51,7 +51,7 @@ class ThinkPHP extends AbstractRender implements RenderInterface
      * @param string|null $plugin Плагин, которому принадлежит шаблон (необязательно)
      * @return string Результат рендеринга
      */
-    public static function render(string $template, array $vars, string $app = null, string $plugin = null): string
+    public static function render(string $template, array $vars, ?string $app = null, ?string $plugin = null): string
     {
         $request = request();
 

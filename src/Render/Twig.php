@@ -55,7 +55,7 @@ class Twig extends AbstractRender implements RenderInterface
      * @throws RuntimeError
      * @throws SyntaxError
      */
-    public static function render(string $template, array $vars, string $app = null, string $plugin = null): string
+    public static function render(string $template, array $vars, ?string $app = null, ?string $plugin = null): string
     {
         static $views = [];
         $request = request();

@@ -102,7 +102,7 @@ abstract class AbstractRender implements RenderInterface
      * @param string|null $app Приложение
      * @param string|null $plugin Плагин
      */
-    public static function addPreRender(string $template, string $app = null, string $plugin = null): void
+    public static function addPreRender(string $template, ?string $app = null, ?string $plugin = null): void
     {
         self::$preRender[] = [
             'template' => $template,
@@ -125,7 +125,7 @@ abstract class AbstractRender implements RenderInterface
      * @param string|null $app Приложение
      * @param string|null $plugin Плагин
      */
-    public static function addPostRender(string $template, string $app = null, string $plugin = null): void
+    public static function addPostRender(string $template, ?string $app = null, ?string $plugin = null): void
     {
         self::$postRender[] = [
             'template' => $template,
