@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Declare nullable renderer parameters explicitly to avoid PHP 8.4+ deprecations under strict error handlers.
+
 ---
 
 ## [2.1.0] - 2026-11-21
