@@ -16,6 +16,25 @@ use Triangle\View\Support\View;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
+$previousErrorReporting = error_reporting();
+set_error_handler(static function (int $severity, string $message, string $file, int $line): bool {
+    if ($severity === E_DEPRECATED) {
+        throw new ErrorException($message, 0, $severity, $file, $line);
+    }
+
+    return false;
+});
+try {
+    foreach ([Raw::class, AbstractRender::class] as $rendererClass) {
+        if (!class_exists($rendererClass)) {
+            throw new RuntimeException("Could not load renderer $rendererClass.");
+        }
+    }
+} finally {
+    restore_error_handler();
+    error_reporting($previousErrorReporting);
+}
+
 final class EngineCompatibilityRequestProvider
 {
     public static ?object $request = null;

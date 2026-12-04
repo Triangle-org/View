@@ -82,7 +82,7 @@ function responseView(array $data, $status = null, array $headers = []): Respons
  * @param string|null $app
  * @param string|null $plugin
  */
-function view(mixed $template = null, array $vars = [], string $app = null, string $plugin = null, int $http_code = 200): Response
+function view(mixed $template = null, array $vars = [], ?string $app = null, ?string $plugin = null, int $http_code = 200): Response
 {
     [$template, $vars, $app, $plugin] = template_inputs($template, $vars, $app, $plugin);
     $handler = config($plugin ? config('app.plugin_alias', 'plugin') . ".$plugin.view.handler" : 'view.handler');
@@ -95,7 +95,7 @@ function view(mixed $template = null, array $vars = [], string $app = null, stri
  * @param string|null $plugin
  * @throws Throwable
  */
-function raw_view(mixed $template = null, array $vars = [], string $app = null, string $plugin = null): Response
+function raw_view(mixed $template = null, array $vars = [], ?string $app = null, ?string $plugin = null): Response
 {
     return new Response(200, [], Raw::render(...template_inputs($template, $vars, $app, $plugin)));
 }
@@ -105,7 +105,7 @@ function raw_view(mixed $template = null, array $vars = [], string $app = null, 
  * @param string|null $app
  * @param string|null $plugin
  */
-function blade_view(mixed $template = null, array $vars = [], string $app = null, string $plugin = null): Response
+function blade_view(mixed $template = null, array $vars = [], ?string $app = null, ?string $plugin = null): Response
 {
     return new Response(200, [], Blade::render(...template_inputs($template, $vars, $app, $plugin)));
 }
@@ -115,7 +115,7 @@ function blade_view(mixed $template = null, array $vars = [], string $app = null
  * @param string|null $app
  * @param string|null $plugin
  */
-function think_view(mixed $template = null, array $vars = [], string $app = null, string $plugin = null): Response
+function think_view(mixed $template = null, array $vars = [], ?string $app = null, ?string $plugin = null): Response
 {
     return new Response(200, [], ThinkPHP::render(...template_inputs($template, $vars, $app, $plugin)));
 }
@@ -125,7 +125,7 @@ function think_view(mixed $template = null, array $vars = [], string $app = null
  * @param string|null $app
  * @param string|null $plugin
  */
-function twig_view(mixed $template = null, array $vars = [], string $app = null, string $plugin = null): Response
+function twig_view(mixed $template = null, array $vars = [], ?string $app = null, ?string $plugin = null): Response
 {
     return new Response(200, [], Twig::render(...template_inputs($template, $vars, $app, $plugin)));
 }

@@ -40,5 +40,5 @@ interface RenderInterface
      * @param string|null $app Приложение, которому принадлежит шаблон (необязательно)
      * @return string Результат рендеринга
      */
-    public static function render(string $template, array $vars, string $app = null): string;
+    public static function render(string $template, array $vars, ?string $app = null): string;
 }

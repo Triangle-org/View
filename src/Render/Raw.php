@@ -50,7 +50,7 @@ class Raw extends AbstractRender implements RenderInterface
      * @return string Результат рендеринга
      * @throws Throwable
      */
-    public static function render(string $template, array $vars, string $app = null, string $plugin = null): string
+    public static function render(string $template, array $vars, ?string $app = null, ?string $plugin = null): string
     {
         $request = request();
         $configPrefix = $plugin ? config('app.plugin_alias', 'plugin') . ".$plugin." : '';
